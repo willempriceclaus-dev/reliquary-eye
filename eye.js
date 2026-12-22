@@ -686,8 +686,9 @@ const FS_FILM_GOTHIC=FILM+`void main(){vec2 q=v-.5;float asp=uRes.x/uRes.y;float
 const FS_FILM=FS_FILM_GOTHIC;
 // ---------- GL plumbing ----------
 const cv=document.querySelector('canvas');
+const note=()=>{const n=document.createElement('p');n.textContent='This browser is not using your graphics card, so the live eye is paused. Turn on graphics (hardware) acceleration in the browser settings, restart the browser, and open this page again.';n.style.cssText='position:absolute;left:0;right:0;bottom:24px;margin:0 auto;max-width:34em;padding:0 16px;text-align:center;color:#fff;font:15px/1.5 system-ui,sans-serif;text-shadow:0 0 6px #000,0 1px 3px #000';document.body.append(n);};
 const gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
-if(!gl||!gl.getExtension('EXT_color_buffer_float')){cv.remove();throw new Error('WebGL 2 with float targets is not available; the still stays up.');}
+if(!gl||!gl.getExtension('EXT_color_buffer_float')){cv.remove();note();throw new Error('WebGL 2 with float targets is not available; the still stays up.');}
 gl.getExtension('OES_texture_float_linear');
 const psc=gl.getExtension('KHR_parallel_shader_compile'),aniso=gl.getExtension('EXT_texture_filter_anisotropic');
 const tq=gl.getExtension('EXT_disjoint_timer_query_webgl2');
@@ -1198,7 +1199,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();S.last=S.t;AU.start()
 // wait until the card has finished what it was given, so loading never freezes the browser
 const idle=async()=>{const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();for(let i=0;i<900;i++){await new Promise(r=>setTimeout(r,4));if(gl.clientWaitSync(f,0,0)!==gl.TIMEOUT_EXPIRED)break;}gl.deleteSync(f);};
 async function boot(){
-  if(soft&&!self.EYE_Q&&!/[?&]run/.test(location.search)){cv.remove();const n=document.createElement('p');n.textContent='This browser is not using your graphics card, so the live eye is paused. Turn on graphics (hardware) acceleration in the browser settings, restart the browser, and open this page again.';n.style.cssText='position:absolute;left:0;right:0;bottom:24px;margin:0 auto;max-width:34em;padding:0 16px;text-align:center;color:#fff;font:15px/1.5 system-ui,sans-serif;text-shadow:0 0 6px #000,0 1px 3px #000';document.body.append(n);return;}
+  if(soft&&!self.EYE_Q&&!/[?&]run/.test(location.search)){cv.remove();note();return;}
   govStart();
   const need=[...progs],pend=()=>psc&&need.some(o=>!gl.getProgramParameter(o.p,psc.COMPLETION_STATUS_KHR));
   while(pend())await new Promise(r=>setTimeout(r,16));
