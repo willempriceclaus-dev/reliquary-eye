@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reliquary eye</title>
+<meta name="description" content="A diseased eye held open in a gothic Victorian medical machine, drawn live in your browser. It follows the pointer, a click raises a lantern, and if you hold still for eight seconds more pupils open.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="touch-icon.png">
+<link rel="canonical" href="https://willempriceclaus-dev.github.io/reliquary-eye/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reliquary eye">
+<meta property="og:description" content="A diseased eye held open in a gothic Victorian medical machine, drawn live in your browser. It follows the pointer, a click raises a lantern, and if you hold still for eight seconds more pupils open.">
+<meta property="og:url" content="https://willempriceclaus-dev.github.io/reliquary-eye/">
+<meta property="og:image" content="https://willempriceclaus-dev.github.io/reliquary-eye/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A storm-gray eye held in a tarnished silver medical machine">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="still.jpg" media="(min-aspect-ratio: 81/50)">
+<style>
+html,body{margin:0;height:100%;background:#070707;overflow:hidden;overscroll-behavior:none}
+.still,canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.still{object-fit:cover;object-position:50% 50%}
+@media (min-aspect-ratio:81/50){.still{object-fit:fill;width:auto;max-width:none;height:100%;left:50%;right:auto;transform:translateX(-50%)}}
+canvas{touch-action:none;outline:0;opacity:0;transition:opacity .7s ease}
+.live canvas{opacity:1;cursor:none}
+@media (prefers-reduced-motion:reduce){canvas{transition:none}}
+</style>
+</head>
+<body>
+<picture><source media="(max-aspect-ratio: 81/50)" srcset="still-tall.jpg"><img class="still" src="still.jpg" alt="A storm-gray diseased eye held open in a tarnished silver medical machine, with engraved lids, needle lashes and blood tubes"></picture>
+<canvas aria-hidden="true"></canvas>
+<script src="three.min.js"></script>
+<script src="eye.js"></script>
+</body>
+</html>
